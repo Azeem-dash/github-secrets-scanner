@@ -1,0 +1,90 @@
+{
+    "search_terms": {
+        "openai_secrets": [
+            "sk-proj",
+            "sk-",
+            "OPENAI_API_KEY",
+            "openai api key",
+            "openai_api_key"
+        ],
+        "github_secrets": [
+            "ghp_",
+            "gho_",
+            "ghu_",
+            "ghs_",
+            "ghr_",
+            "github_token",
+            "GITHUB_TOKEN"
+        ],
+        "aws_secrets": [
+            "AKIA",
+            "aws_access_key_id",
+            "aws_secret_access_key",
+            "AWS_ACCESS_KEY_ID",
+            "AWS_SECRET_ACCESS_KEY"
+        ],
+        "environment_files": [
+            ".env",
+            ".env.local",
+            ".env.production",
+            ".env.development",
+            "environment",
+            "config"
+        ],
+        "database_secrets": [
+            "database_url",
+            "db_password",
+            "mongodb://",
+            "postgresql://",
+            "mysql://",
+            "redis://",
+            "DB_PASSWORD",
+            "DATABASE_URL"
+        ],
+        "generic_secrets": [
+            "api_key",
+            "api_secret",
+            "secret_key",
+            "access_token",
+            "password",
+            "token",
+            "key",
+            "secret"
+        ]
+    },
+    "scan_settings": {
+        "max_pages_per_term": 5,
+        "rate_limit_delay": 1,
+        "output_formats": [
+            "markdown",
+            "json"
+        ],
+        "default_output_file": "github_secrets_report.md",
+        "default_json_file": "github_secrets_results.json"
+    },
+    "severity_levels": {
+        "high": [
+            "OpenAI API Key",
+            "GitHub Token",
+            "AWS Access Key",
+            "Private Key",
+            "JWT Token"
+        ],
+        "medium": [
+            "Environment Variables",
+            "API Keys",
+            "Database URLs",
+            "Generic Secrets"
+        ],
+        "low": [
+            "Configuration Files",
+            "Generic Patterns"
+        ]
+    },
+    "notification_settings": {
+        "enable_email_notifications": false,
+        "enable_github_issues": false,
+        "contact_template": "Hi, I noticed your repository might contain sensitive information. Please review and remove any API keys or secrets that may have been accidentally committed.",
+        "responsible_disclosure": true
+    }
+}
