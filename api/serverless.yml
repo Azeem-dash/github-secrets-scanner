@@ -1,0 +1,30 @@
+service: secretguard-api
+
+provider:
+  name: aws
+  runtime: python3.9
+  region: us-east-1
+  stage: prod
+  environment:
+    GITHUB_APP_ID: ${env:GITHUB_APP_ID}
+    GITHUB_PRIVATE_KEY: ${env:GITHUB_PRIVATE_KEY}
+    WEBHOOK_SECRET: ${env:WEBHOOK_SECRET}
+
+functions:
+  webhook:
+    handler: app.webhook.app    # Note: Requires WSGI adapter like 'serverless-wsgi'
+    events:
+      - http:
+          path: /webhook
+          method: post
+
+plugins:
+  - serverless-python-requirements
+  - serverless-wsgi
+
+custom:
+  pythonRequirements:
+    dockerizePip: true
+  wsgi:
+    app: app.webhook.app
+    packRequirements: false

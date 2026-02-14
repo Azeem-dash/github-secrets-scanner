@@ -65,3 +65,5 @@ results*.json
 # Temporary files
 *.tmp
 *.temp
+
+token.txt

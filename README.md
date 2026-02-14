@@ -2,6 +2,9 @@
 
 A powerful Python tool to help identify repositories that might contain sensitive information like API keys, environment variables, or other secrets in public GitHub repositories. This tool is designed to help security researchers and developers identify accidental exposure of secrets and notify repository owners.
 
+## 📖 Related Article
+Read the full story and guide behind this tool: [The $100K Mistake: How One Exposed API Key Cost a Startup Everything](https://dev.to/azeem_shafeeq/the-100k-mistake-how-one-exposed-api-key-cost-a-startup-everything-3e03)
+
 ## 🚀 Features
 
 - **Comprehensive Secret Detection**: Searches for various types of secrets including:
